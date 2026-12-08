@@ -1,0 +1,83 @@
+---
+import SectionHeading from "../../../components/section/SectionHeading.astro";
+import SectionLayout from "../../../components/section/SectionLayout.astro";
+import type { Translations } from "../../../i18n/ui";
+
+interface Props {
+  copy: Translations["timeline"];
+}
+
+const { copy } = Astro.props;
+
+type TimelineTone = "yellow" | "green" | "blue";
+
+const timelineToneClasses: Record<TimelineTone, string> = {
+  yellow: "bg-gaia-yellow border-gaia-yellow",
+  green: "bg-white border-gaia-green",
+  blue: "bg-white border-gaia-navy",
+};
+
+const getTimelineToneClass = (tone: string) =>
+  timelineToneClasses[tone as TimelineTone] ?? timelineToneClasses.blue;
+
+const milestonePositions = [0, 9, 39, 74, 100];
+---
+
+<SectionLayout id="timeline" bgColor="alt">
+  <SectionHeading
+    eyebrow={copy.heading.eyebrow}
+    title={copy.heading.title}
+    description={copy.heading.description}
+  />
+  <div
+    class="relative mb-10 mt-[4.5rem] h-[170px] max-lg:hidden"
+    aria-hidden="true"
+  >
+    <div class="absolute left-0 right-0 top-[78px] h-1.5 rounded-full bg-[linear-gradient(90deg,var(--color-gaia-navy),var(--color-gaia-green))]"></div>
+    <span class="absolute left-[6%] top-24 -translate-x-1/2 text-sm font-bold text-gaia-slate">
+      2027
+    </span>
+    <span class="absolute left-[56.5%] top-24 -translate-x-1/2 text-sm font-bold text-gaia-slate">
+      2028
+    </span>
+    {copy.milestones.map((milestone, index) => (
+      <div
+        class="absolute top-0 w-[150px] -translate-x-1/2 text-center"
+        style={`left:${milestonePositions[index]}%`}
+        data-reveal="fade-up"
+        data-reveal-delay={(index % 5) + 1}
+      >
+        <div class="flex h-[62px] flex-col justify-end text-[0.8125rem] leading-[1.3] text-gaia-body">
+          <b class="text-sm text-gaia-navy">{milestone.title}</b>
+          {milestone.date} {milestone.place && `· ${milestone.place}`}
+        </div>
+        <div
+          class:list={[
+            "mx-auto mt-2 size-[22px] rounded-full border-[5px]",
+            getTimelineToneClass(milestone.tone),
+          ]}
+        ></div>
+      </div>
+    ))}
+  </div>
+  <div class="mt-6 grid grid-cols-5 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
+    {copy.workPackages.map((workPackage, index) => (
+      <div
+        class:list={[
+          "border-t-4 pt-4",
+          index % 2 === 0 ? "border-gaia-navy" : "border-gaia-green",
+        ]}
+        data-reveal="fade-up"
+        data-reveal-delay={(index % 5) + 1}
+      >
+        <b class="block font-head text-[1.625rem] font-extrabold text-gaia-navy">
+          {workPackage.number}
+        </b>
+        <span class="my-1 block text-[0.9375rem] font-semibold leading-[1.35] text-gaia-ink">
+          {workPackage.title}
+        </span>
+        <small class="text-sm text-gaia-slate">{workPackage.lead}</small>
+      </div>
+    ))}
+  </div>
+</SectionLayout>

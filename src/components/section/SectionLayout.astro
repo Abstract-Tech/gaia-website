@@ -1,0 +1,35 @@
+---
+import Container from "../ui/Container.astro";
+
+type SectionBackground = "paper" | "alt" | "forest" | "navy";
+
+interface Props {
+  id?: string;
+  bgColor?: SectionBackground;
+  class?: string;
+}
+
+const { id, bgColor = "paper", class: className } = Astro.props;
+
+const backgroundClasses: Record<SectionBackground, string> = {
+  paper: "bg-gaia-paper",
+  alt: "border-y border-gaia-line bg-white",
+  forest:
+    "bg-gaia-forest text-white [&_h1]:text-white [&_h2]:text-white [&_h3]:text-white",
+  navy: "bg-gaia-navy text-white [&_h1]:text-white [&_h2]:text-white [&_h3]:text-white",
+};
+---
+
+<section
+  class:list={[
+    "py-[6.5rem] max-sm:py-[4.5rem]",
+    backgroundClasses[bgColor],
+    className,
+  ]}
+  data-reveal="section"
+  {id}
+>
+  <Container>
+    <slot />
+  </Container>
+</section>

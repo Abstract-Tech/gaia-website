@@ -1,0 +1,55 @@
+---
+import Seo from "../components/Seo.astro";
+import ScrollReveal from "../components/site/ScrollReveal.astro";
+import SmoothScroll from "../components/site/SmoothScroll.astro";
+import BackToTop from "../components/ui/BackToTop.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "Gaia",
+  description = "Gaia project website.",
+  lang = "en",
+  image = "/gaia-logo.svg",
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Saira+Semi+Condensed:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#28466a" />
+    <Seo {title} {description} {lang} {image} {noindex} />
+  </head>
+  <body>
+    <SmoothScroll />
+    <ScrollReveal />
+    <a
+      class="fixed left-4 top-4 z-50 -translate-y-[200%] rounded-full bg-gaia-yellow px-4 py-3 text-xs font-extrabold text-gaia-ink transition-transform focus:translate-y-0"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+    <slot />
+    <BackToTop />
+  </body>
+</html>

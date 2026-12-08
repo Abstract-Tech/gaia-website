@@ -1,0 +1,33 @@
+---
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import HeroSection from "../../components/heros/HeroSection.astro";
+import AboutSection from "./sections/AboutSection.astro";
+import ObjectivesSection from "./sections/ObjectivesSection.astro";
+import ApproachSection from "./sections/ApproachSection.astro";
+import OutcomesSection from "./sections/OutcomesSection.astro";
+import PartnersSection from "./sections/PartnersSection.astro";
+import TimelineSection from "./sections/TimelineSection.astro";
+import ContactSection from "./sections/ContactSection.astro";
+
+import type { Translations } from "../../i18n/ui";
+
+interface Props {
+  copy: Translations;
+}
+
+const { copy } = Astro.props;
+---
+
+<SiteHeader brand={copy.brand} navigation={copy.navigation} />
+<main id="main-content">
+  <HeroSection copy={copy.hero} />
+  <AboutSection copy={copy.about} />
+  <ObjectivesSection copy={copy.objectives} />
+  <ApproachSection copy={copy.approach} />
+  <OutcomesSection copy={copy.outcomes} />
+  <PartnersSection copy={copy.partners} />
+  <TimelineSection copy={copy.timeline} />
+  <ContactSection copy={copy.contact} />
+</main>
+<SiteFooter footer={copy.footer} />

@@ -1,0 +1,55 @@
+---
+import SectionEyebrow from "./SectionEyebrow.astro";
+import SectionTitle from "./SectionTitle.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  tone?: "default" | "light";
+  class?: string;
+  titleClass?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  tone = "default",
+  class: className,
+  titleClass,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "max-w-[760px]",
+    align === "center" && "mx-auto text-center",
+    className,
+  ]}
+  data-reveal="fade-up"
+>
+  <SectionEyebrow tone={tone}>{eyebrow}</SectionEyebrow>
+  <SectionTitle
+    class:list={[
+      "m-0 max-w-[780px] text-[clamp(2.125rem,4.4vw,3.25rem)] font-extrabold uppercase leading-[1.05] tracking-[0.01em]",
+      tone === "light" && "text-white",
+      titleClass,
+    ]}
+  >
+    {title}
+  </SectionTitle>
+  {description && (
+    <p
+      class:list={[
+        "mt-5 max-w-[760px] text-[1.1875rem] leading-[1.6]",
+        tone === "light" ? "text-white/72" : "text-gaia-slate",
+        align === "center" && "mx-auto",
+      ]}
+    >
+      {description}
+    </p>
+  )}
+</div>

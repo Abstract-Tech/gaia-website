@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomePage from "../features/home/index.astro";
+import { getTranslations } from "../i18n/ui";
+
+const copy = getTranslations();
+---
+
+<BaseLayout title={copy.seo.title} description={copy.seo.description} lang="en">
+  <HomePage {copy} />
+</BaseLayout>

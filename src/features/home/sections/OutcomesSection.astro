@@ -1,0 +1,41 @@
+---
+import SectionHeading from "../../../components/section/SectionHeading.astro";
+import SectionLayout from "../../../components/section/SectionLayout.astro";
+import type { Translations } from "../../../i18n/ui";
+
+interface Props {
+  copy: Translations["outcomes"];
+}
+
+const { copy } = Astro.props;
+---
+
+<SectionLayout id="outcomes" bgColor="alt">
+  <SectionHeading
+    eyebrow={copy.heading.eyebrow}
+    title={copy.heading.title}
+    description={copy.heading.description}
+  />
+  <div class="mt-12 grid grid-cols-3 border-t border-gaia-line max-lg:grid-cols-1">
+    {copy.items.map((outcome, index) => (
+      <article
+        class:list={[
+          "border-b border-gaia-line p-8 transition-colors hover:bg-gaia-mint lg:min-h-[220px]",
+          (index + 1) % 3 !== 0 && "lg:border-r",
+          (index + 1) % 3 === 0 && "lg:pl-8",
+          index % 3 !== 0 && "lg:pl-8",
+        ]}
+        data-reveal="fade-up"
+        data-reveal-delay={(index % 3) + 1}
+      >
+        <span class="font-head text-base font-extrabold tracking-[0.06em] text-gaia-green">
+          {outcome.number}
+        </span>
+        <h3 class="mb-2 mt-8 font-head text-2xl font-bold leading-[1.05]">
+          {outcome.title}
+        </h3>
+        <p class="m-0 text-base text-gaia-body">{outcome.description}</p>
+      </article>
+    ))}
+  </div>
+</SectionLayout>

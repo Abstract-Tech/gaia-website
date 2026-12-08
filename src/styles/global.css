@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gaia-navy: #28466a;
+  --color-gaia-deep: #1b3049;
+  --color-gaia-steel: #5b7fa6;
+  --color-gaia-mist: #e4ecf4;
+  --color-gaia-green: #4f9b6b;
+  --color-gaia-forest: #3a7d53;
+  --color-gaia-sprout: #8cc7a1;
+  --color-gaia-mint: #eef5f0;
+  --color-gaia-yellow: #f2b705;
+  --color-gaia-yellow-tint: #fff4cc;
+  --color-gaia-ink: #1f2933;
+  --color-gaia-body: #3d4752;
+  --color-gaia-slate: #6b7785;
+  --color-gaia-line: #d9dee4;
+  --color-gaia-paper: #fbfcfb;
+  --font-head: "Saira Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-text: Inter, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-gaia-paper);
+  color: var(--color-gaia-ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :where(h1, h2, h3) {
+    font-family: var(--font-head);
+    color: var(--color-gaia-navy);
+  }
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc((var(--reveal-delay, 1) - 1) * 90ms);
+    will-change: opacity, transform;
+  }
+
+  html.reveal-ready [data-reveal="scale"] {
+    transform: translateY(1rem) scale(0.97);
+  }
+
+  html.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.reveal-ready [data-reveal-delay="1"] {
+    --reveal-delay: 1;
+  }
+
+  html.reveal-ready [data-reveal-delay="2"] {
+    --reveal-delay: 2;
+  }
+
+  html.reveal-ready [data-reveal-delay="3"] {
+    --reveal-delay: 3;
+  }
+
+  html.reveal-ready [data-reveal-delay="4"] {
+    --reveal-delay: 4;
+  }
+
+  html.reveal-ready [data-reveal-delay="5"] {
+    --reveal-delay: 5;
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-gaia-yellow);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "seo": {
+    "title": "GAIA – Green AI-Build Academy",
+    "description": "GAIA – Green AI-Build Academy: AI-driven training for sustainable construction and BREEAM/LEED certifications. An Erasmus+ Cooperation Partnership in VET (2026–2028)."
+  },
+  "brand": {
+    "name": "GAIA",
+    "descriptor": "Green AI-Build Academy",
+    "ariaLabel": "GAIA – Green AI-Build Academy"
+  },
+  "navigation": {
+    "ariaLabel": "Main navigation",
+    "toggleLabel": "Toggle navigation",
+    "links": [
+      { "href": "#about", "label": "About" },
+      { "href": "#objectives", "label": "Objectives" },
+      { "href": "#approach", "label": "Approach" },
+      { "href": "#partners", "label": "Partners" },
+      { "href": "#timeline", "label": "Timeline" }
+    ],
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Erasmus+ · KA220-VET · 2026–2028",
+    "title": {
+      "before": "Smarter skills for ",
+      "highlight": "greener",
+      "after": " buildings."
+    },
+    "description": "GAIA – Green AI-Build Academy develops AI-driven training for construction professionals, trainers and SMEs, so they can plan, build and certify sustainable buildings to BREEAM and LEED standards.",
+    "contactCta": "Contact the coordinator",
+    "exploreCta": "About the project",
+    "tagline": "Six training modules · Blended pilots in Belgium, Italy and Greece · Open to the whole construction sector"
+  },
+  "about": {
+    "heading": {
+      "eyebrow": "About",
+      "title": "A European partnership for green construction skills."
+    },
+    "figures": [
+      { "value": "€250,000", "label": "EU funding (lump sum)" },
+      { "value": "6", "label": "Partners" },
+      { "value": "5", "label": "Countries" },
+      { "value": "24", "label": "Months" }
+    ],
+    "lead": "The construction sector has to cut energy use and carbon emissions fast, and green building certifications such as BREEAM and LEED are becoming the standard. Many professionals, trainers and SMEs still lack the skills to work with them.",
+    "body": "GAIA brings together vocational training centres, a construction industry association and an EdTech company from Germany, North Macedonia, Italy, Greece and Belgium. Together they build a multilingual, AI-supported training programme aligned with the EU GreenComp and DigComp frameworks.",
+    "badge": {
+      "programme": "Erasmus+ · KA220-VET",
+      "name": "Cooperation Partnership in Vocational Education and Training",
+      "number": "Project No. 2026-1-DE02-KA220-VET-000464739"
+    }
+  },
+  "objectives": {
+    "heading": {
+      "eyebrow": "Objectives",
+      "title": "What GAIA sets out to do.",
+      "description": "GAIA connects three things the construction sector needs right now: sustainability know-how, digital skills and recognised certifications."
+    },
+    "items": [
+      {
+        "number": "01",
+        "title": "Green",
+        "description": "Train professionals in energy efficiency, carbon reduction and BREEAM/LEED certification.",
+        "accent": "green"
+      },
+      {
+        "number": "02",
+        "title": "AI-driven",
+        "description": "Use AI to create, adapt and translate learning content, and to give learners and educators useful feedback.",
+        "accent": "blue"
+      },
+      {
+        "number": "03",
+        "title": "Workplace-ready",
+        "description": "Develop the training together with SMEs and test it in real workplaces, so it fits the everyday work on site.",
+        "accent": "yellow"
+      }
+    ]
+  },
+  "approach": {
+    "heading": {
+      "eyebrow": "Approach",
+      "title": "Five steps from analysis to impact.",
+      "description": "GAIA moves from research to a tested training offer in five connected steps."
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Needs analysis",
+        "description": "Surveys, interviews and co-creation workshops map skills gaps and EU policy across partner countries.",
+        "workPackage": "WP2"
+      },
+      {
+        "number": "02",
+        "title": "Curriculum",
+        "description": "A six-module curriculum aligned with GreenComp, DigComp and BREEAM/LEED.",
+        "workPackage": "WP2"
+      },
+      {
+        "number": "03",
+        "title": "AI-supported content",
+        "description": "AI-assisted content production, multimedia, quiz banks and translation into partner languages.",
+        "workPackage": "WP2"
+      },
+      {
+        "number": "04",
+        "title": "Platform & pilots",
+        "description": "A multilingual, accessible learning platform, train-the-trainer workshops and blended pilots.",
+        "workPackage": "WP3"
+      },
+      {
+        "number": "05",
+        "title": "Evaluation & transfer",
+        "description": "Impact assessment with employers and a European network to keep the results alive.",
+        "workPackage": "WP4 · WP5"
+      }
+    ]
+  },
+  "outcomes": {
+    "heading": {
+      "eyebrow": "Outcomes",
+      "title": "What remains after 2028.",
+      "description": ""
+    },
+    "items": [
+      {
+        "number": "01",
+        "title": "Six-module training pack",
+        "description": "Ready-to-use modules on sustainable construction, translated and quality-checked."
+      },
+      {
+        "number": "02",
+        "title": "Curriculum & alignment matrix",
+        "description": "Linking GreenComp, DigComp and BREEAM/LEED learning outcomes."
+      },
+      {
+        "number": "03",
+        "title": "GAIA learning platform",
+        "description": "Multilingual, accessible and GDPR-compliant, with analytics and educator dashboards."
+      },
+      {
+        "number": "04",
+        "title": "Instructor toolkit",
+        "description": "Materials and train-the-trainer workshops for VET trainers in every partner country."
+      },
+      {
+        "number": "05",
+        "title": "Pilot & impact results",
+        "description": "Evidence from blended and workplace pilots, including six-month employer follow-ups."
+      },
+      {
+        "number": "06",
+        "title": "Green AI-Build Network",
+        "description": "A European network and charter for organisations that want to use and continue GAIA."
+      }
+    ]
+  },
+  "partners": {
+    "heading": {
+      "eyebrow": "Partners",
+      "title": "Six partners, five countries.",
+      "description": "Coordinated by Abstract-Technology GmbH in Berlin, with partners from North Macedonia, Italy, Greece and Belgium."
+    },
+    "countLabel": "partners",
+    "table": {
+      "organisation": "Organisation",
+      "city": "City",
+      "role": "Role",
+      "code": "Code"
+    },
+    "items": [
+      {
+        "name": "Abstract-Technology GmbH",
+        "city": "Berlin",
+        "country": "Germany",
+        "countryCode": "DE",
+        "role": "Coordinator",
+        "shortName": "AT",
+        "logo": "/partners/abstract-technology-cropped.jpg"
+      },
+      {
+        "name": "Knowledge and Skills Management Centre (K&S)",
+        "city": "Skopje",
+        "country": "North Macedonia",
+        "countryCode": "MK",
+        "role": "Partner",
+        "shortName": "K",
+        "logo": "/partners/knowledge-and-skills-management-centre.png"
+      },
+      {
+        "name": "IIPLE",
+        "city": "Bologna",
+        "country": "Italy",
+        "countryCode": "IT",
+        "role": "Partner",
+        "shortName": "I",
+        "logo": "/partners/iiple.png"
+      },
+      {
+        "name": "PEDMEDE",
+        "city": "Athens",
+        "country": "Greece",
+        "countryCode": "GR",
+        "role": "Partner",
+        "shortName": "P",
+        "logo": "/partners/pedmede.jpg"
+      },
+      {
+        "name": "Centre IFAPME Liège-Huy-Verviers ASBL (CILHV)",
+        "city": "Liège",
+        "country": "Belgium",
+        "countryCode": "BE",
+        "role": "Partner",
+        "shortName": "C",
+        "logo": "/partners/ifapme-liege-huy-verviers.png"
+      },
+      {
+        "name": "FORMEDIL Vicenza",
+        "city": "Vicenza",
+        "country": "Italy",
+        "countryCode": "IT",
+        "role": "Partner",
+        "shortName": "F",
+        "logo": "/partners/formedil-vicenza.png"
+      }
+    ]
+  },
+  "timeline": {
+    "heading": {
+      "eyebrow": "Timeline",
+      "title": "Two project years.",
+      "description": "GAIA runs for 24 months, from 1 December 2026 to 30 November 2028."
+    },
+    "milestones": [
+      {
+        "date": "Dec 2026",
+        "title": "Start",
+        "place": "",
+        "tone": "yellow"
+      },
+      {
+        "date": "Jan 2027",
+        "title": "Kick-off",
+        "place": "Berlin",
+        "tone": "green"
+      },
+      {
+        "date": "Sep 2027",
+        "title": "Mid-term & ToT",
+        "place": "Athens",
+        "tone": "blue"
+      },
+      {
+        "date": "May 2028",
+        "title": "Quality review",
+        "place": "Bologna",
+        "tone": "yellow"
+      },
+      {
+        "date": "Nov 2028",
+        "title": "Final meeting & end",
+        "place": "online",
+        "tone": "green"
+      }
+    ],
+    "workPackagesLabel": "Work packages",
+    "workPackagesTitle": "The work behind the work.",
+    "workPackages": [
+      {
+        "number": "WP1",
+        "title": "Project Management & Quality Assurance",
+        "lead": "Abstract-Technology"
+      },
+      {
+        "number": "WP2",
+        "title": "Needs Analysis, Curriculum Design & Content Development",
+        "lead": "K&S Skopje · IIPLE"
+      },
+      {
+        "number": "WP3",
+        "title": "Platform Setup & Training Delivery",
+        "lead": "Abstract-Technology"
+      },
+      {
+        "number": "WP4",
+        "title": "Evaluation, Piloting & Impact Assessment",
+        "lead": "IFAPME Liège"
+      },
+      {
+        "number": "WP5",
+        "title": "Dissemination, Exploitation & Sustainability",
+        "lead": "PEDMEDE"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to the coordinator.",
+    "description": "Want to take part in a pilot, join the Green AI-Build Network or use the GAIA training in your organisation? Get in touch.",
+    "cta": "Write an email",
+    "email": "info@abstract-technology.de",
+    "subject": "GAIA project",
+    "coordinator": {
+      "name": "Abstract-Technology GmbH",
+      "role": "Project coordinator",
+      "street": "[Street and number]",
+      "location": "[Postcode] Berlin, Germany",
+      "email": "info@abstract-technology.de"
+    }
+  },
+  "footer": {
+    "eu": {
+      "alt": "Co-funded by the European Union",
+      "disclaimer": "Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the National Agency at the Federal Institute for Vocational Education and Training (NA beim BIBB). Neither the European Union nor the granting authority can be held responsible for them."
+    },
+    "legalNavLabel": "Legal",
+    "links": [
+      { "label": "Imprint", "href": "#about" },
+      { "label": "Privacy", "href": "#contact" },
+      { "label": "Accessibility", "href": "#top" }
+    ],
+    "project": "Erasmus+ KA220-VET · Project No. 2026-1-DE02-KA220-VET-000464739 · © 2026–2028 GAIA consortium",
+    "licenseBadge": "CC BY-SA 4.0",
+    "licenseText": "Content licensed under Creative Commons Attribution-ShareAlike 4.0"
+  }
+}

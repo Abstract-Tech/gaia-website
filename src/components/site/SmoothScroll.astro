@@ -1,0 +1,33 @@
+---
+import "lenis/dist/lenis.css";
+---
+
+<script>
+  import Lenis from "lenis";
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!prefersReducedMotion) {
+    const lenis = new Lenis({
+      lerp: 0.1,
+      anchors: true,
+      autoRaf: true,
+      autoToggle: true,
+      stopInertiaOnNavigate: true,
+    });
+
+    const handleScrollToTop = (event: Event) => {
+      event.preventDefault();
+      lenis.scrollTo(0);
+    };
+
+    window.addEventListener("gaia:scroll-to-top", handleScrollToTop);
+
+    document.addEventListener("astro:before-swap", () => {
+      window.removeEventListener("gaia:scroll-to-top", handleScrollToTop);
+      lenis.destroy();
+    });
+  }
+</script>

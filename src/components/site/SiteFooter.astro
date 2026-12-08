@@ -1,0 +1,52 @@
+---
+import type { Translations } from "../../i18n/ui";
+
+interface Props {
+  footer: Translations["footer"];
+}
+
+const { footer } = Astro.props;
+---
+
+<footer class="bg-gaia-deep pb-10 pt-16 text-white">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+    <div class="grid items-center gap-8 pb-12 lg:grid-cols-[minmax(280px,1fr)_minmax(0,2.2fr)] lg:gap-12">
+      <img
+        class="w-[312px] max-w-full"
+        src="/eu-cofunded.svg"
+        alt={footer.eu.alt}
+        width="312"
+        height="64"
+      />
+      <p class="m-0 max-w-4xl text-base leading-7 text-white/75">
+        {footer.eu.disclaimer}
+      </p>
+    </div>
+    <div class="border-t border-white/20 pt-8">
+      <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
+        <nav
+          class="flex flex-wrap gap-x-8 gap-y-3 text-base"
+          aria-label={footer.legalNavLabel}
+        >
+          {footer.links.map((link) => (
+            <a
+              class="inline-flex text-white/90 underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow focus-visible:decoration-gaia-yellow"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <p class="m-0 max-w-2xl text-base leading-6 text-white/75">
+          {footer.project}
+        </p>
+      </div>
+      <div class="mt-7 flex flex-wrap items-center gap-5 text-base text-white/75">
+        <span class="rounded border border-gaia-mist/70 px-4 py-2 font-bold text-white">
+          {footer.licenseBadge}
+        </span>
+        <p class="m-0">{footer.licenseText}</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+---
+import SectionHeading from "../../../components/section/SectionHeading.astro";
+import SectionLayout from "../../../components/section/SectionLayout.astro";
+import type { Translations } from "../../../i18n/ui";
+
+interface Props {
+  copy: Translations["approach"];
+}
+
+const { copy } = Astro.props;
+---
+
+<SectionLayout id="approach" bgColor="paper">
+  <SectionHeading
+    eyebrow={copy.heading.eyebrow}
+    title={copy.heading.title}
+    description={copy.heading.description}
+  />
+  <ol class="mt-12 grid list-none grid-cols-5 gap-4 p-0 max-lg:grid-cols-2 max-sm:grid-cols-1">
+    {copy.steps.map((step, index) => (
+      <li
+        class:list={[
+          "rounded-2xl p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(27,48,73,0.12)]",
+          index % 2 === 0 ? "bg-gaia-mint" : "bg-gaia-mist",
+        ]}
+        data-reveal="scale"
+        data-reveal-delay={(index % 5) + 1}
+      >
+        <span
+          class:list={[
+            "mb-4 block font-head text-[2.5rem] font-extrabold leading-none",
+            index % 2 === 0 ? "text-gaia-green" : "text-gaia-steel",
+          ]}
+        >
+          {step.number}
+        </span>
+        <h3 class="mb-2 font-head text-[1.3125rem] font-bold leading-[1.05]">
+          {step.title}
+        </h3>
+        <p class="text-[0.9375rem] text-gaia-body">{step.description}</p>
+        <span class="mt-3 inline-block rounded-full bg-white px-2.5 py-1 text-xs font-bold tracking-[0.08em] text-gaia-navy">
+          {step.workPackage}
+        </span>
+      </li>
+    ))}
+  </ol>
+</SectionLayout>

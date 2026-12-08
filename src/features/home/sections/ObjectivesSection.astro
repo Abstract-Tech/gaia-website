@@ -1,0 +1,56 @@
+---
+import { Building, Cpu, Leaf } from "@lucide/astro";
+import SectionHeading from "../../../components/section/SectionHeading.astro";
+import SectionLayout from "../../../components/section/SectionLayout.astro";
+import type { Translations } from "../../../i18n/ui";
+
+interface Props {
+  copy: Translations["objectives"];
+}
+
+const { copy } = Astro.props;
+---
+
+<SectionLayout id="objectives" bgColor="alt">
+  <SectionHeading
+    eyebrow={copy.heading.eyebrow}
+    title={copy.heading.title}
+    description={copy.heading.description}
+  />
+  <div class="mt-12 grid grid-cols-3 gap-6 max-lg:grid-cols-1">
+    {copy.items.map((objective, index) => (
+      <article
+        class="rounded-[18px] border border-gaia-line bg-gaia-paper p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(27,48,73,0.12)]"
+        data-reveal="scale"
+        data-reveal-delay={index + 1}
+      >
+        <div class="flex justify-between text-[0.72rem] font-extrabold text-gaia-ink/55">
+          <span>{objective.number}</span>
+        </div>
+        <div
+          class:list={[
+            "mb-[22px] mt-7 grid size-14 place-items-center rounded-[14px]",
+            objective.accent === "green" && "bg-gaia-mint text-gaia-forest",
+            objective.accent === "blue" && "bg-gaia-mist text-gaia-navy",
+            objective.accent === "yellow" &&
+              "bg-gaia-yellow-tint text-[#8a5a00]",
+          ]}
+        >
+          {objective.accent === "green" && (
+            <Leaf class="size-7" aria-hidden="true" />
+          )}
+          {objective.accent === "blue" && (
+            <Cpu class="size-7" aria-hidden="true" />
+          )}
+          {objective.accent === "yellow" && (
+            <Building class="size-7" aria-hidden="true" />
+          )}
+        </div>
+        <h3 class="mb-2 font-head text-2xl font-bold leading-[1.05]">
+          {objective.title}
+        </h3>
+        <p class="text-base text-gaia-body">{objective.description}</p>
+      </article>
+    ))}
+  </div>
+</SectionLayout>

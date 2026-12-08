@@ -1,0 +1,27 @@
+---
+import type { Translations } from "../../i18n/ui";
+
+interface Props {
+  copy: Translations["brand"];
+  href?: string;
+}
+
+const { copy, href = "#top" } = Astro.props;
+---
+
+<a
+  class="inline-flex items-center gap-3"
+  href={href}
+  aria-label={copy.ariaLabel}
+>
+  <img
+    class="h-10 w-auto"
+    src="/gaia-logo.svg"
+    alt={copy.name}
+    width="107"
+    height="40"
+  />
+  <span class="border-l border-current pl-3 text-[0.68rem] font-semibold opacity-70 max-lg:hidden">
+    {copy.descriptor}
+  </span>
+</a>

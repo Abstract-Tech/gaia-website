@@ -1,0 +1,298 @@
+---
+import { ArrowDown } from "@lucide/astro";
+import ButtonLink from "../ui/ButtonLink.astro";
+import SectionEyebrow from "../section/SectionEyebrow.astro";
+import SectionTitle from "../section/SectionTitle.astro";
+import Container from "../ui/Container.astro";
+
+interface HeroCopy {
+  eyebrow: string;
+  title: {
+    before: string;
+    highlight: string;
+    after: string;
+  };
+  description: string;
+  contactCta: string;
+  exploreCta: string;
+  tagline: string;
+}
+
+interface Props {
+  copy: HeroCopy;
+  id?: string;
+  contactHref?: string;
+  exploreHref?: string;
+}
+
+const {
+  copy,
+  id = "top",
+  contactHref = "#contact",
+  exploreHref = "#about",
+} = Astro.props;
+---
+
+<section
+  class="hero-section relative overflow-hidden bg-gaia-navy py-24 text-white"
+  {id}
+>
+  <Container>
+    <div class="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+      <div>
+        <div class="hero-eyebrow">
+          <SectionEyebrow tone="light">{copy.eyebrow}</SectionEyebrow>
+        </div>
+        <SectionTitle
+          as="h1"
+          class="hero-title m-0 mb-6 max-w-[760px] text-[clamp(2.875rem,6.6vw,5.5rem)] font-extrabold uppercase leading-[1.05] tracking-[0.01em] text-white"
+        >
+          {copy.title.before}
+          <em class="font-inherit font-extrabold not-italic text-gaia-sprout">
+            {copy.title.highlight}
+          </em>
+          {copy.title.after}
+        </SectionTitle>
+        <p class="hero-description max-w-[620px] text-xl leading-[1.6] text-[#dce6f0] max-sm:text-base">
+          {copy.description}
+        </p>
+        <div class="hero-buttons my-9 flex flex-wrap items-center gap-3.5">
+          <ButtonLink href={contactHref}>{copy.contactCta}</ButtonLink>
+          <a
+            class="inline-flex w-full items-center justify-center gap-3 rounded-[10px] border-2 border-white px-[26px] py-[13px] text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
+            href={exploreHref}
+          >
+            {copy.exploreCta}
+            <ArrowDown size={19} stroke-width={2.5} aria-hidden="true" />
+          </a>
+        </div>
+        <p class="hero-tagline text-[0.9375rem] text-[#c9d6e4]">
+          {copy.tagline}
+        </p>
+      </div>
+      <div
+        class="w-full max-w-[420px] justify-self-end max-lg:hidden"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 700 760"
+          class="hero-art w-full fill-none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g class="frame" stroke="#3B5D85" stroke-width="22">
+            <path d="M60 740 V300 L350 96 L640 300 V740 Z" />
+            <path d="M350 740 V140" />
+            <path d="M350 470 L220 340" />
+            <path d="M350 470 L480 340" />
+            <path d="M350 620 L170 490" />
+            <path d="M350 620 L530 490" />
+          </g>
+          <g class="nodes" fill="#4F9B6B">
+            <circle cx="220" cy="340" r="40" />
+            <circle cx="480" cy="340" r="40" />
+            <circle cx="170" cy="490" r="40" />
+            <circle cx="530" cy="490" r="40" />
+          </g>
+          <g class="pins" fill="#3B5D85">
+            <rect x="0" y="380" width="60" height="40" rx="20" />
+            <rect x="0" y="480" width="60" height="40" rx="20" />
+            <rect x="0" y="580" width="60" height="40" rx="20" />
+            <rect x="640" y="380" width="60" height="40" rx="20" />
+            <rect x="640" y="480" width="60" height="40" rx="20" />
+            <rect x="640" y="580" width="60" height="40" rx="20" />
+          </g>
+          <path
+            class="leaf"
+            fill="#8CC7A1"
+            stroke="none"
+            d="M362 140 C362 90 380 60 420 40 C450 25 480 25 500 10 C510 60 490 105 445 118 C425 124 405 126 388 126 C398 98 414 80 438 64 C405 80 375 102 375 140 Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    70% {
+      transform: scale(1.15);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes hero-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hero-grow {
+    0% {
+      opacity: 0;
+      transform: scale(0.2) rotate(-25deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes hero-sway {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    50% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  .hero-section::after {
+    position: absolute;
+    top: -180px;
+    right: -160px;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(79 155 107 / 28%), transparent 70%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .hero-eyebrow,
+  .hero-description,
+  .hero-buttons,
+  .hero-tagline,
+  :global(.hero-title) {
+    animation: hero-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  :global(.hero-title) {
+    animation-delay: 0.12s;
+  }
+
+  .hero-description {
+    animation-delay: 0.24s;
+  }
+
+  .hero-buttons {
+    animation-delay: 0.36s;
+  }
+
+  .hero-tagline {
+    animation-delay: 0.48s;
+  }
+
+  .hero-art .frame path {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation: hero-draw 1.8s 0.3s ease-out forwards;
+  }
+
+  .hero-art .frame path:nth-child(n + 2) {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation-delay: 1.1s;
+    animation-duration: 1s;
+  }
+
+  .hero-art .pins rect {
+    opacity: 0;
+    animation: hero-up 0.5s both;
+  }
+
+  .hero-art .pins rect:nth-child(1),
+  .hero-art .pins rect:nth-child(4) {
+    animation-delay: 1.3s;
+  }
+
+  .hero-art .pins rect:nth-child(2),
+  .hero-art .pins rect:nth-child(5) {
+    animation-delay: 1.4s;
+  }
+
+  .hero-art .pins rect:nth-child(3),
+  .hero-art .pins rect:nth-child(6) {
+    animation-delay: 1.5s;
+  }
+
+  .hero-art .nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation:
+      hero-pop 0.6s both,
+      hero-pulse 3.2s ease-in-out infinite;
+  }
+
+  .hero-art .nodes circle:nth-child(1) {
+    animation-delay: 1.8s, 2.6s;
+  }
+
+  .hero-art .nodes circle:nth-child(2) {
+    animation-delay: 1.9s, 3.4s;
+  }
+
+  .hero-art .nodes circle:nth-child(3) {
+    animation-delay: 2s, 4.2s;
+  }
+
+  .hero-art .nodes circle:nth-child(4) {
+    animation-delay: 2.1s, 5s;
+  }
+
+  .hero-art .leaf {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    opacity: 0;
+    animation:
+      hero-grow 0.9s 2.3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+      hero-sway 5s 3.3s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow,
+    .hero-description,
+    .hero-buttons,
+    .hero-tagline,
+    :global(.hero-title),
+    .hero-art .frame path,
+    .hero-art .pins rect,
+    .hero-art .nodes circle,
+    .hero-art .leaf {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

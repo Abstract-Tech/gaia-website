@@ -1,0 +1,49 @@
+---
+import ButtonLink from "../../../components/ui/ButtonLink.astro";
+import SectionHeading from "../../../components/section/SectionHeading.astro";
+import SectionLayout from "../../../components/section/SectionLayout.astro";
+import type { Translations } from "../../../i18n/ui";
+
+interface Props {
+  copy: Translations["contact"];
+}
+
+const { copy } = Astro.props;
+const emailHref = `mailto:${copy.email}?subject=${encodeURIComponent(copy.subject)}`;
+---
+
+<SectionLayout id="contact" bgColor="forest">
+  <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+    <div class="max-w-[680px]" data-reveal="fade-up">
+      <SectionHeading
+        class="max-w-[680px]"
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
+        tone="light"
+        titleClass="text-[clamp(2.75rem,6vw,5.2rem)] font-medium leading-[0.9] tracking-[-0.075em]"
+      />
+      <div class="mt-9">
+        <ButtonLink href={emailHref}>{copy.cta}</ButtonLink>
+      </div>
+    </div>
+    <address
+      class="rounded-[1.5rem] bg-white/15 p-8 text-base leading-[1.6] text-white not-italic sm:p-10"
+      data-reveal="scale"
+      data-reveal-delay="2"
+    >
+      <strong class="block font-head text-2xl font-semibold leading-tight">
+        {copy.coordinator.name}
+      </strong>
+      <span class="mt-4 block">{copy.coordinator.role}</span>
+      <span class="block">{copy.coordinator.street}</span>
+      <span class="block">{copy.coordinator.location}</span>
+      <a
+        class="mt-1 inline-block underline decoration-white/60 underline-offset-4 transition-colors hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow"
+        href={`mailto:${copy.coordinator.email}`}
+      >
+        {copy.coordinator.email}
+      </a>
+    </address>
+  </div>
+</SectionLayout>
