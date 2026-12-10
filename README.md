@@ -45,6 +45,7 @@ Long-form editorial content can later belong in `src/content/`, while homepage c
 | `pnpm install`      | Install dependencies                    |
 | `pnpm dev`          | Start the local Astro server            |
 | `pnpm check`        | Run Astro's type and component checks   |
+| `pnpm test`         | Run the current validation test command |
 | `pnpm lint`         | Run ESLint                              |
 | `pnpm format`       | Format the project                      |
 | `pnpm format:check` | Check formatting without changing files |
@@ -52,6 +53,10 @@ Long-form editorial content can later belong in `src/content/`, while homepage c
 | `pnpm preview`      | Preview the production build locally    |
 
 For the repository's background development workflow, use `astro dev --background`. Manage it with `astro dev status`, `astro dev logs` and `astro dev stop`.
+
+Pull requests run separate lint, test and build jobs in GitHub Actions. The
+current test command runs Astro's type and component checks; a dedicated test
+framework can be added later without changing the workflow structure.
 
 ## SEO configuration
 
@@ -64,7 +69,8 @@ Husky runs these checks automatically:
 - `pre-commit`: `pnpm format:check` and `pnpm lint`
 - `pre-push`: `pnpm build`
 
-The project requires Node.js `>=22.23.4` and uses pnpm.
+The project requires Node.js `>=24.0.0` and uses pnpm. The repository pins the
+expected major version in `.nvmrc` for local development and CI configuration.
 
 ## Content and translations
 
