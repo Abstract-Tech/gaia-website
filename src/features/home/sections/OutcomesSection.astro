@@ -20,7 +20,7 @@ const { copy } = Astro.props;
     {copy.items.map((outcome, index) => (
       <article
         class:list={[
-          "border-b border-gaia-line p-8 transition-colors hover:bg-gaia-mint lg:min-h-[220px]",
+          "border-b border-gaia-line p-8 !transition !duration-300 !ease-out hover:-translate-y-1 hover:bg-gaia-mint hover:shadow-[0_14px_30px_rgba(27,48,73,0.1)]",
           (index + 1) % 3 !== 0 && "lg:border-r",
           (index + 1) % 3 === 0 && "lg:pl-8",
           index % 3 !== 0 && "lg:pl-8",

@@ -20,7 +20,7 @@ const { copy } = Astro.props;
     {copy.steps.map((step, index) => (
       <li
         class:list={[
-          "rounded-2xl p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(27,48,73,0.12)]",
+          "rounded-2xl p-7 !transition !duration-300 !ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(27,48,73,0.12)]",
           index % 2 === 0 ? "bg-gaia-mint" : "bg-gaia-mist",
         ]}
         data-reveal="scale"

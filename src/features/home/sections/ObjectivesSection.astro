@@ -20,7 +20,7 @@ const { copy } = Astro.props;
   <div class="mt-12 grid grid-cols-3 gap-6 max-lg:grid-cols-1">
     {copy.items.map((objective, index) => (
       <article
-        class="rounded-[18px] border border-gaia-line bg-gaia-paper p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(27,48,73,0.12)]"
+        class="rounded-[18px] border border-gaia-line bg-gaia-paper p-8 !transition !duration-300 !ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(27,48,73,0.12)]"
         data-reveal="scale"
         data-reveal-delay={index + 1}
       >

@@ -16,7 +16,7 @@ const { copy } = Astro.props;
     {copy.figures.map((figure, index) => (
       <div
         class:list={[
-          "rounded-2xl bg-gaia-mint p-7",
+          "rounded-2xl bg-gaia-mint p-7 !transition !duration-300 !ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(27,48,73,0.12)]",
           index === 0 && "bg-gaia-navy text-white",
         ]}
         data-reveal="scale"
