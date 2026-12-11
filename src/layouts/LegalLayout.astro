@@ -1,0 +1,51 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import { getTranslations } from "../i18n/ui";
+import { ArrowLeft } from "@lucide/astro";
+
+interface Props {
+  title: string;
+  description: string;
+  lastUpdated?: Date;
+}
+
+const { title, description, lastUpdated } = Astro.props;
+const copy = getTranslations();
+const formattedDate = lastUpdated?.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<BaseLayout {title} {description} lang="en">
+  <SiteHeader brand={copy.brand} navigation={copy.navigation} homePath="/" />
+  <main id="main-content" class="bg-gaia-paper py-20 text-gaia-ink sm:py-28">
+    <div class="mx-auto max-w-[860px] px-5 sm:px-8 lg:px-12">
+      <a
+        class="mb-10 inline-flex items-center gap-2 text-sm font-bold text-gaia-navy underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow focus-visible:decoration-gaia-yellow"
+        href="/"
+      >
+        <ArrowLeft class="size-4" stroke-width={2.5} aria-hidden="true" />
+        <span>Back to homepage</span>
+      </a>
+      <p class="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-gaia-green">
+        GAIA · Legal
+      </p>
+      <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] text-gaia-navy sm:text-7xl">
+        {title}
+      </h1>
+      {formattedDate && (
+        <p class="mt-6 text-sm text-gaia-slate">
+          Last updated: {formattedDate}
+        </p>
+      )}
+      <article class="mt-14 border-t border-gaia-line pt-10 text-base leading-8 text-gaia-slate sm:text-lg [&_a]:text-gaia-navy [&_a]:underline [&_a]:decoration-gaia-yellow [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-gaia-navy [&_h3]:mt-8 [&_h3]:font-bold [&_h3]:text-gaia-navy [&_li]:ml-6 [&_li]:list-disc [&_p]:mt-5 [&_strong]:font-bold [&_strong]:text-gaia-ink [&_blockquote]:border-l-4 [&_blockquote]:border-gaia-yellow [&_blockquote]:bg-white [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-base [&_blockquote]:leading-7">
+        <slot />
+      </article>
+    </div>
+  </main>
+  <SiteFooter brand={copy.brand} footer={copy.footer} />
+</BaseLayout>

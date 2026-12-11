@@ -35,15 +35,43 @@ const emailHref = `mailto:${copy.email}?subject=${encodeURIComponent(copy.subjec
       <strong class="block font-head text-2xl font-semibold leading-tight">
         {copy.coordinator.name}
       </strong>
-      <span class="mt-4 block">{copy.coordinator.role}</span>
-      <span class="block">{copy.coordinator.street}</span>
-      <span class="block">{copy.coordinator.location}</span>
-      <a
-        class="mt-1 inline-block underline decoration-white/60 underline-offset-4 transition-colors hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow"
-        href={`mailto:${copy.coordinator.email}`}
-      >
-        {copy.coordinator.email}
-      </a>
+      <div class="mt-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-[0.7em] size-2 shrink-0 rounded-full bg-gaia-yellow"
+            aria-hidden="true"
+          ></span>
+          <span>
+            {copy.coordinator.street}
+            <br />
+            {copy.coordinator.location}
+          </span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-[0.7em] size-2 shrink-0 rounded-full bg-gaia-yellow"
+            aria-hidden="true"
+          ></span>
+          <a
+            class="transition-colors hover:text-gaia-yellow focus-visible:text-gaia-yellow"
+            href={`tel:${copy.coordinator.phone.replaceAll(" ", "")}`}
+          >
+            {copy.coordinator.phone}
+          </a>
+        </div>
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-[0.7em] size-2 shrink-0 rounded-full bg-gaia-yellow"
+            aria-hidden="true"
+          ></span>
+          <a
+            class="underline decoration-white/60 underline-offset-4 transition-colors hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow"
+            href={`mailto:${copy.coordinator.email}`}
+          >
+            {copy.coordinator.email}
+          </a>
+        </div>
+      </div>
     </address>
   </div>
 </SectionLayout>

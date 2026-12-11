@@ -76,7 +76,17 @@ const milestonePositions = [0, 9, 39, 74, 100];
         <span class="my-1 block text-[0.9375rem] font-semibold leading-[1.35] text-gaia-ink">
           {workPackage.title}
         </span>
-        <small class="text-sm text-gaia-slate">{workPackage.lead}</small>
+        <div class="mt-3 space-y-1.5 text-sm text-gaia-slate">
+          {workPackage.leads.map((lead) => (
+            <span class="flex items-center gap-2">
+              <span
+                class="size-1.5 shrink-0 rounded-full bg-gaia-yellow"
+                aria-hidden="true"
+              ></span>
+              {lead}
+            </span>
+          ))}
+        </div>
       </div>
     ))}
   </div>

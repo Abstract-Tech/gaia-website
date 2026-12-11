@@ -24,42 +24,46 @@ const { copy } = Astro.props;
       <span>{copy.table.code}</span>
     </li>
     {copy.items.map((partner, index) => (
-      <li
-        class="group grid grid-cols-[minmax(280px,1.7fr)_1fr_1fr_0.5fr] items-center gap-4 border-b border-gaia-line py-5 text-base text-gaia-body transition-colors hover:bg-gaia-mint max-lg:grid-cols-[6rem_minmax(0,1fr)_auto] max-lg:grid-rows-[auto_auto] max-lg:gap-x-4 max-lg:gap-y-2"
-        data-reveal="fade-up"
-        data-reveal-delay={(index % 3) + 1}
-      >
-        <div class="flex items-center gap-5 max-lg:contents">
-          <span class="flex h-20 w-40 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-gaia-line bg-white p-2 transition duration-300 group-hover:border-gaia-green max-lg:row-span-2 max-lg:h-[72px] max-lg:w-24">
-            <img
-              class="block max-h-full max-w-full object-contain"
-              src={partner.logo}
-              alt={`${partner.name} logo`}
-              width="142"
-              height="62"
-              loading="lazy"
-            />
-          </span>
-          <span class="min-w-0 max-lg:col-start-2 max-lg:row-start-1">
-            <strong class="block text-gaia-ink">{partner.name}</strong>
-          </span>
-        </div>
-        <span class="max-lg:col-start-2 max-lg:row-start-2 max-lg:pl-0 max-lg:text-gaia-slate">
-          {partner.city}
-        </span>
-        <span
-          class:list={[
-            "max-lg:col-start-3 max-lg:row-start-1 max-lg:justify-self-end",
-            partner.role === "Coordinator"
-              ? "inline-block w-fit rounded-full bg-gaia-yellow px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-gaia-deep"
-              : "inline-block w-fit rounded-full bg-gaia-mist px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-gaia-navy",
-          ]}
+      <li data-reveal="fade-up" data-reveal-delay={(index % 3) + 1}>
+        <a
+          class="group grid w-full grid-cols-[minmax(280px,1.7fr)_1fr_1fr_0.5fr] items-center gap-4 border-b border-gaia-line py-5 text-base text-gaia-body transition-colors hover:bg-gaia-mint focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gaia-navy max-lg:grid-cols-[6rem_minmax(0,1fr)_auto] max-lg:grid-rows-[auto_auto] max-lg:gap-x-4 max-lg:gap-y-2"
+          href={partner.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${partner.name} website`}
         >
-          {partner.role}
-        </span>
-        <span class="font-bold tracking-[0.1em] text-gaia-navy max-lg:col-start-3 max-lg:row-start-2 max-lg:justify-self-end">
-          {partner.countryCode}
-        </span>
+          <div class="flex items-center gap-5 max-lg:contents">
+            <span class="flex h-20 w-40 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-gaia-line bg-white p-2 transition duration-300 group-hover:border-gaia-green max-lg:row-span-2 max-lg:h-[72px] max-lg:w-24">
+              <img
+                class="block max-h-full max-w-full object-contain"
+                src={partner.logo}
+                alt={`${partner.name} logo`}
+                width="142"
+                height="62"
+                loading="lazy"
+              />
+            </span>
+            <span class="min-w-0 max-lg:col-start-2 max-lg:row-start-1">
+              <strong class="block text-gaia-ink">{partner.name}</strong>
+            </span>
+          </div>
+          <span class="max-lg:col-start-2 max-lg:row-start-2 max-lg:pl-0 max-lg:text-gaia-slate">
+            {partner.city}
+          </span>
+          <span
+            class:list={[
+              "max-lg:col-start-3 max-lg:row-start-1 max-lg:justify-self-end",
+              partner.role === "Coordinator"
+                ? "inline-block w-fit rounded-full bg-gaia-yellow px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-gaia-deep"
+                : "inline-block w-fit rounded-full bg-gaia-mist px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-gaia-navy",
+            ]}
+          >
+            {partner.role}
+          </span>
+          <span class="font-bold tracking-[0.1em] text-gaia-navy max-lg:col-start-3 max-lg:row-start-2 max-lg:justify-self-end">
+            {partner.countryCode}
+          </span>
+        </a>
       </li>
     ))}
   </ul>

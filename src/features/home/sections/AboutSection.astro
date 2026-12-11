@@ -42,12 +42,12 @@ const { copy } = Astro.props;
     ))}
   </div>
   <p
-    class="mb-7 inline-flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-gaia-line bg-white px-5 py-3.5 text-[0.9375rem] text-gaia-body"
+    class="mb-7 inline-flex flex-wrap items-center gap-y-2 rounded-xl border border-gaia-line bg-white px-5 py-3.5 text-[0.9375rem] text-gaia-body"
     data-reveal="fade-up"
   >
-    <strong class="text-gaia-navy">{copy.badge.programme}</strong>
-    {copy.badge.name}
-    <span>{copy.badge.number}</span>
+    <strong class="pr-5 text-gaia-navy">{copy.badge.programme}</strong>
+    <span class="border-l border-gaia-line px-5">{copy.badge.name}</span>
+    <span class="border-l border-gaia-line pl-5">{copy.badge.number}</span>
   </p>
   <div class="grid grid-cols-2 gap-10 text-gaia-body max-lg:grid-cols-1">
     <p data-reveal="fade-up" data-reveal-delay="1">

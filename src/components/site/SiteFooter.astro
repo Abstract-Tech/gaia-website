@@ -1,51 +1,65 @@
 ---
 import type { Translations } from "../../i18n/ui";
+import Brand from "./Brand.astro";
 
 interface Props {
+  brand: Translations["brand"];
   footer: Translations["footer"];
 }
 
-const { footer } = Astro.props;
+const { brand, footer } = Astro.props;
 ---
 
-<footer class="bg-gaia-deep pb-10 pt-16 text-white">
+<footer class="bg-gaia-deep text-white">
   <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-    <div class="grid items-center gap-8 pb-12 lg:grid-cols-[minmax(280px,1fr)_minmax(0,2.2fr)] lg:gap-12">
-      <img
-        class="w-[312px] max-w-full"
-        src="/eu-cofunded.svg"
-        alt={footer.eu.alt}
-        width="312"
-        height="64"
-      />
-      <p class="m-0 max-w-4xl text-base leading-7 text-white/75">
-        {footer.eu.disclaimer}
-      </p>
-    </div>
-    <div class="border-t border-white/20 pt-8">
-      <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
-        <nav
-          class="flex flex-wrap gap-x-8 gap-y-3 text-base"
-          aria-label={footer.legalNavLabel}
-        >
-          {footer.links.map((link) => (
-            <a
-              class="inline-flex text-white/90 underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow focus-visible:decoration-gaia-yellow"
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <p class="m-0 max-w-2xl text-base leading-6 text-white/75">
-          {footer.project}
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] lg:items-stretch lg:gap-0">
+      <div class="flex min-w-0 items-start border-b border-white/20 py-10 lg:pr-12 lg:py-12">
+        <div class="flex w-full justify-center rounded-lg bg-white px-5 py-4 text-gaia-navy">
+          <Brand copy={brand} href="/" stacked showDescriptorOnMobile />
+        </div>
+      </div>
+      <div class="min-w-0 border-b border-white/20 py-10 lg:border-x lg:px-12 lg:py-12">
+        <img
+          class="w-[312px] max-w-full"
+          src="/eu-cofunded.png"
+          alt={footer.eu.alt}
+          width="312"
+          height="70"
+        />
+        <p class="mt-8 min-w-0 max-w-4xl text-left text-base leading-7 text-white">
+          {footer.eu.disclaimer}
         </p>
       </div>
-      <div class="mt-7 flex flex-wrap items-center gap-5 text-base text-white/75">
-        <span class="rounded border border-gaia-mist/70 px-4 py-2 font-bold text-white">
+      <nav
+        class="flex w-full min-w-0 flex-col items-start gap-5 border-b border-white/20 py-10 text-left text-base lg:py-12 lg:pl-12"
+        aria-label={footer.legalNavLabel}
+      >
+        {footer.links.map((link) => (
+          <a
+            class="inline-flex text-white underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow focus-visible:decoration-gaia-yellow"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <p class="m-0 min-w-0 max-w-4xl break-words py-8 text-base leading-7 text-white lg:col-span-2 lg:border-r lg:border-white/20 lg:pr-12">
+        {footer.project}
+      </p>
+      <div class="flex min-w-0 flex-col items-start gap-5 py-8 text-base text-white lg:self-stretch lg:pl-12">
+        <p class="m-0 text-white">{footer.copyright}</p>
+        <a
+          class="inline-flex max-w-full items-center rounded-md border-2 border-white px-4 py-2 font-semibold text-white underline decoration-transparent underline-offset-4 transition-[background-color,color,border-color,text-decoration-color] duration-150 hover:border-white hover:bg-white hover:text-gaia-deep hover:decoration-transparent focus-visible:border-white focus-visible:bg-white focus-visible:text-gaia-deep focus-visible:decoration-transparent"
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${footer.licenseBadge} license details`}
+        >
           {footer.licenseBadge}
-        </span>
-        <p class="m-0">{footer.licenseText}</p>
+        </a>
+        <p class="m-0 min-w-0 max-w-2xl break-words text-white">
+          {footer.licenseText}
+        </p>
       </div>
     </div>
   </div>

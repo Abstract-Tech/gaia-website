@@ -1,13 +1,17 @@
 # Content
 
-This directory is reserved for future Astro content collections.
+This directory contains Markdown content managed through Astro content collections.
 
-Use it for editorial content that has its own body, metadata and repeated structure, such as:
+## Collections
 
-- news articles
-- project updates
-- resources or publications
+- `legal/` contains the Imprint, Privacy and Accessibility documents.
 
-When content is introduced, create a collection folder here, define its schema in `src/content.config.ts`, and add the corresponding route in `src/pages/`.
+Each Markdown file has frontmatter validated by `src/content.config.ts`. The page routes in `src/pages/` load and render these entries as static pages at build time.
 
-The current MVP keeps homepage copy and simple structured lists in `src/i18n/en.json`.
+To add another document:
+
+1. Add a Markdown file to the appropriate collection folder.
+2. Include the required frontmatter fields from the collection schema.
+3. Add or update a route when the document should be reachable from the website.
+
+Legal files currently contain clearly marked draft placeholders and must be reviewed before publication.
