@@ -1,9 +1,11 @@
 ---
 import { ArrowDown } from "@lucide/astro";
+import { Image } from "astro:assets";
 import ButtonLink from "../ui/ButtonLink.astro";
 import SectionEyebrow from "../section/SectionEyebrow.astro";
 import SectionTitle from "../section/SectionTitle.astro";
 import Container from "../ui/Container.astro";
+import heroImage from "../../assets/gaia-hero.png";
 
 interface HeroCopy {
   eyebrow: string;
@@ -33,12 +35,12 @@ const {
 ---
 
 <section
-  class="hero-section relative overflow-hidden bg-gaia-hero py-24 text-white"
+  class="hero-section relative overflow-hidden bg-gaia-hero py-16 text-white sm:py-20 lg:py-24"
   {id}
 >
   <Container>
-    <div class="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
-      <div>
+    <div class="grid items-center gap-10 md:grid-cols-[minmax(0,1.65fr)_minmax(0,0.55fr)] lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
+      <div class="md:order-first">
         <div class="hero-eyebrow">
           <SectionEyebrow tone="light">{copy.eyebrow}</SectionEyebrow>
         </div>
@@ -67,15 +69,13 @@ const {
         </div>
       </div>
       <div
-        class="mt-8 w-full max-w-[260px] justify-self-center sm:max-w-[320px] lg:mt-0 lg:max-w-[420px] lg:justify-self-end"
+        class="order-first mb-2 w-full max-w-[150px] justify-self-center md:order-last md:mb-0 md:max-w-[220px] md:justify-self-end lg:max-w-[420px]"
         aria-hidden="true"
       >
-        <img
+        <Image
           class="hero-art w-full"
-          src="/gaia-hero.png"
+          src={heroImage}
           alt=""
-          width="514"
-          height="415"
           loading="eager"
           decoding="async"
         />

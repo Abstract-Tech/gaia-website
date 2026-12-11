@@ -24,10 +24,6 @@ GAIA – Green AI-Build Academy is an Erasmus+ KA220-VET cooperation partnership
 
 Project number: 2026-1-DE02-KA220-VET-000464739
 
-## Responsible for content
+## Additional information coming soon
 
-[Name and role of the person responsible for editorial content]
-
-## Disclaimer
-
-The information on this website is provided for general information purposes. Please replace this draft wording with the approved disclaimer and any legally required company details before launch.
+Further legal information and the approved disclaimer will be published here soon.

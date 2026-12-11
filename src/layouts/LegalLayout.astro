@@ -22,10 +22,10 @@ const formattedDate = lastUpdated?.toLocaleDateString("en-GB", {
 
 <BaseLayout {title} {description} lang="en">
   <SiteHeader brand={copy.brand} navigation={copy.navigation} homePath="/" />
-  <main id="main-content" class="bg-gaia-paper py-20 text-gaia-ink sm:py-28">
-    <div class="mx-auto max-w-[860px] px-5 sm:px-8 lg:px-12">
+  <main id="main-content" class="bg-gaia-paper py-14 text-gaia-ink sm:py-20">
+    <div class="mx-auto max-w-[860px] px-4 sm:px-6 lg:px-10">
       <a
-        class="mb-10 inline-flex items-center gap-2 text-sm font-bold text-gaia-navy underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow focus-visible:decoration-gaia-yellow"
+        class="mb-10 inline-flex items-center gap-2 text-sm font-bold text-gaia-navy underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-gaia-forest hover:decoration-gaia-forest focus-visible:text-gaia-forest focus-visible:decoration-gaia-forest"
         href="/"
       >
         <ArrowLeft class="size-4" stroke-width={2.5} aria-hidden="true" />
@@ -38,11 +38,9 @@ const formattedDate = lastUpdated?.toLocaleDateString("en-GB", {
         {title}
       </h1>
       {formattedDate && (
-        <p class="mt-6 text-sm text-gaia-slate">
-          Last updated: {formattedDate}
-        </p>
+        <p class="mt-6 text-sm text-gaia-body">Last updated: {formattedDate}</p>
       )}
-      <article class="mt-14 border-t border-gaia-line pt-10 text-base leading-8 text-gaia-slate sm:text-lg [&_a]:text-gaia-navy [&_a]:underline [&_a]:decoration-gaia-yellow [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-gaia-navy [&_h3]:mt-8 [&_h3]:font-bold [&_h3]:text-gaia-navy [&_li]:ml-6 [&_li]:list-disc [&_p]:mt-5 [&_strong]:font-bold [&_strong]:text-gaia-ink [&_blockquote]:border-l-4 [&_blockquote]:border-gaia-yellow [&_blockquote]:bg-white [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-base [&_blockquote]:leading-7">
+      <article class="mt-10 border-t border-gaia-line pt-8 text-base leading-8 text-gaia-body sm:text-lg [&_a]:text-gaia-navy [&_a]:underline [&_a]:decoration-gaia-yellow [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-gaia-navy [&_h3]:mt-8 [&_h3]:font-bold [&_h3]:text-gaia-navy [&_li]:ml-6 [&_li]:list-disc [&_p]:mt-5 [&_strong]:font-bold [&_strong]:text-gaia-ink [&_blockquote]:border-l-4 [&_blockquote]:border-gaia-yellow [&_blockquote]:bg-white [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-base [&_blockquote]:leading-7">
         <slot />
       </article>
     </div>

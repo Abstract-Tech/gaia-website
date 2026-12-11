@@ -53,7 +53,7 @@ const emailHref = `mailto:${copy.email}?subject=${encodeURIComponent(copy.subjec
             aria-hidden="true"
           ></span>
           <a
-            class="transition-colors hover:text-gaia-yellow focus-visible:text-gaia-yellow"
+            class="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-white focus-visible:decoration-white"
             href={`tel:${copy.coordinator.phone.replaceAll(" ", "")}`}
           >
             {copy.coordinator.phone}
@@ -65,7 +65,7 @@ const emailHref = `mailto:${copy.email}?subject=${encodeURIComponent(copy.subjec
             aria-hidden="true"
           ></span>
           <a
-            class="underline decoration-white/60 underline-offset-4 transition-colors hover:text-gaia-yellow hover:decoration-gaia-yellow focus-visible:text-gaia-yellow"
+            class="underline decoration-white/60 underline-offset-4 transition-[text-decoration-color] hover:decoration-white focus-visible:decoration-white"
             href={`mailto:${copy.coordinator.email}`}
           >
             {copy.coordinator.email}

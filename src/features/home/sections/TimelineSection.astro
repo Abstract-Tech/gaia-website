@@ -60,6 +60,24 @@ const milestonePositions = [0, 9, 39, 74, 100];
       </div>
     ))}
   </div>
+  <ol class="mt-10 space-y-4 lg:sr-only" aria-label="Project milestones">
+    {copy.milestones.map((milestone, index) => (
+      <li class="flex items-start gap-3">
+        <span
+          class="mt-1.5 size-2 shrink-0 rounded-full bg-gaia-green"
+          aria-hidden="true"
+        ></span>
+        <div>
+          <strong class="block text-gaia-navy">
+            {index + 1}. {milestone.title}
+          </strong>
+          <span class="text-gaia-body">
+            {milestone.date} {milestone.place && `· ${milestone.place}`}
+          </span>
+        </div>
+      </li>
+    ))}
+  </ol>
   <div class="mt-6 grid grid-cols-5 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
     {copy.workPackages.map((workPackage, index) => (
       <div

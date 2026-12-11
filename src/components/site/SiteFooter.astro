@@ -1,5 +1,7 @@
 ---
 import type { Translations } from "../../i18n/ui";
+import { Image } from "astro:assets";
+import euCofundedImage from "../../assets/eu-cofunded.png";
 import Brand from "./Brand.astro";
 
 interface Props {
@@ -19,12 +21,10 @@ const { brand, footer } = Astro.props;
         </div>
       </div>
       <div class="min-w-0 border-b border-white/20 py-10 lg:border-x lg:px-12 lg:py-12">
-        <img
+        <Image
           class="w-[312px] max-w-full"
-          src="/eu-cofunded.png"
+          src={euCofundedImage}
           alt={footer.eu.alt}
-          width="312"
-          height="70"
         />
         <p class="mt-8 min-w-0 max-w-4xl text-left text-base leading-7 text-white">
           {footer.eu.disclaimer}
