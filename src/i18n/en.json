@@ -29,8 +29,7 @@
     },
     "description": "GAIA – Green AI-Build Academy develops AI-driven training for construction professionals, trainers and SMEs, so they can plan, build and certify sustainable buildings to BREEAM and LEED standards.",
     "contactCta": "Contact the coordinator",
-    "exploreCta": "About the project",
-    "tagline": "Six training modules · Blended pilots in Belgium, Italy and Greece · Open to the whole construction sector"
+    "exploreCta": "About the project"
   },
   "about": {
     "heading": {
@@ -172,6 +171,7 @@
     "items": [
       {
         "name": "Abstract-Technology GmbH",
+        "href": "https://abstract-technology.de/",
         "city": "Berlin",
         "country": "Germany",
         "countryCode": "DE",
@@ -181,6 +181,7 @@
       },
       {
         "name": "Knowledge and Skills Management Centre (K&S)",
+        "href": "#",
         "city": "Skopje",
         "country": "North Macedonia",
         "countryCode": "MK",
@@ -190,6 +191,7 @@
       },
       {
         "name": "IIPLE",
+        "href": "#",
         "city": "Bologna",
         "country": "Italy",
         "countryCode": "IT",
@@ -199,6 +201,7 @@
       },
       {
         "name": "PEDMEDE",
+        "href": "#",
         "city": "Athens",
         "country": "Greece",
         "countryCode": "GR",
@@ -208,6 +211,7 @@
       },
       {
         "name": "Centre IFAPME Liège-Huy-Verviers ASBL (CILHV)",
+        "href": "#",
         "city": "Liège",
         "country": "Belgium",
         "countryCode": "BE",
@@ -217,6 +221,7 @@
       },
       {
         "name": "FORMEDIL Vicenza",
+        "href": "#",
         "city": "Vicenza",
         "country": "Italy",
         "countryCode": "IT",
@@ -270,27 +275,27 @@
       {
         "number": "WP1",
         "title": "Project Management & Quality Assurance",
-        "lead": "Abstract-Technology"
+        "leads": ["Abstract-Technology"]
       },
       {
         "number": "WP2",
         "title": "Needs Analysis, Curriculum Design & Content Development",
-        "lead": "K&S Skopje · IIPLE"
+        "leads": ["K&S", "IIPLE"]
       },
       {
         "number": "WP3",
         "title": "Platform Setup & Training Delivery",
-        "lead": "Abstract-Technology"
+        "leads": ["Abstract-Technology"]
       },
       {
         "number": "WP4",
         "title": "Evaluation, Piloting & Impact Assessment",
-        "lead": "IFAPME Liège"
+        "leads": ["IFAPME"]
       },
       {
         "number": "WP5",
         "title": "Dissemination, Exploitation & Sustainability",
-        "lead": "PEDMEDE"
+        "leads": ["PEDMEDE"]
       }
     ]
   },
@@ -304,8 +309,9 @@
     "coordinator": {
       "name": "Abstract-Technology GmbH",
       "role": "Project coordinator",
-      "street": "[Street and number]",
-      "location": "[Postcode] Berlin, Germany",
+      "street": "Manfred-von-Richthofen Straße 4",
+      "location": "12101 Berlin | Germany",
+      "phone": "+49 30 214 611 08",
       "email": "info@abstract-technology.de"
     }
   },
@@ -316,12 +322,13 @@
     },
     "legalNavLabel": "Legal",
     "links": [
-      { "label": "Imprint", "href": "#about" },
-      { "label": "Privacy", "href": "#contact" },
-      { "label": "Accessibility", "href": "#top" }
+      { "label": "Imprint", "href": "/imprint" },
+      { "label": "Privacy", "href": "/privacy" },
+      { "label": "Accessibility", "href": "/accessibility" }
     ],
-    "project": "Erasmus+ KA220-VET · Project No. 2026-1-DE02-KA220-VET-000464739 · © 2026–2028 GAIA consortium",
+    "project": "Erasmus+ · KA220-VET · Project No. 2026-1-DE02-KA220-VET-000464739",
+    "copyright": "© 2026–2028 GAIA consortium",
     "licenseBadge": "CC BY-SA 4.0",
-    "licenseText": "Content licensed under Creative Commons Attribution-ShareAlike 4.0"
+    "licenseText": "Unless otherwise noted, original GAIA website content is licensed under Creative Commons Attribution-ShareAlike 4.0."
   }
 }

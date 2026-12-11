@@ -87,6 +87,7 @@ const getNavigationHref = (href: string) =>
     "-translate-y-3",
   ];
   const scrolledClasses = ["shadow-[0_6px_24px_rgba(27,48,73,0.08)]"];
+  const mobileMenuQuery = window.matchMedia("(max-width: 1023px)");
 
   const setClasses = (
     element: Element | null,
@@ -98,28 +99,57 @@ const getNavigationHref = (href: string) =>
     );
   };
 
-  const closeMenu = () => {
+  const setMenuAccessibility = (isOpen: boolean) => {
+    const isHidden = mobileMenuQuery.matches && !isOpen;
+    menu?.toggleAttribute("inert", isHidden);
+    menu?.setAttribute("aria-hidden", String(isHidden));
+  };
+
+  const closeMenu = (restoreFocus = false) => {
     setClasses(menu, menuOpenClasses, false);
     setClasses(menu, menuClosedClasses, true);
     menuIconClosed?.classList.remove("hidden");
     menuIconOpen?.classList.add("hidden");
     menuToggle?.setAttribute("aria-expanded", "false");
+    setMenuAccessibility(false);
     document.body.style.overflow = "";
+    if (restoreFocus) menuToggle?.focus();
+  };
+
+  const openMenu = () => {
+    setClasses(menu, menuOpenClasses, true);
+    setClasses(menu, menuClosedClasses, false);
+    menuIconClosed?.classList.add("hidden");
+    menuIconOpen?.classList.remove("hidden");
+    menuToggle?.setAttribute("aria-expanded", "true");
+    setMenuAccessibility(true);
+    document.body.style.overflow = "hidden";
+    menu?.querySelector<HTMLAnchorElement>("a")?.focus();
   };
 
   menuToggle?.addEventListener("click", () => {
-    const isOpen = menu?.classList.contains("opacity-100") === false;
-    setClasses(menu, menuOpenClasses, isOpen);
-    setClasses(menu, menuClosedClasses, !isOpen);
-    menuIconClosed?.classList.toggle("hidden", isOpen);
-    menuIconOpen?.classList.toggle("hidden", !isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    const isOpen = menu?.classList.contains("opacity-100") ?? false;
+    if (isOpen) closeMenu();
+    else openMenu();
   });
 
   menu
     ?.querySelectorAll("a")
-    .forEach((link) => link.addEventListener("click", closeMenu));
+    .forEach((link) => link.addEventListener("click", () => closeMenu()));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.classList.contains("opacity-100")) {
+      closeMenu(true);
+    }
+  });
+
+  mobileMenuQuery.addEventListener("change", () => {
+    const isOpen = menu?.classList.contains("opacity-100") ?? false;
+    if (!mobileMenuQuery.matches) closeMenu();
+    else setMenuAccessibility(isOpen);
+  });
+
+  setMenuAccessibility(false);
 
   window.addEventListener(
     "scroll",

@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "test": "astro check",
     "lint": "eslint .",
     "format": "prettier . --write",
     "format:check": "prettier . --check",

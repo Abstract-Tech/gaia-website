@@ -2,6 +2,7 @@
 
 @theme {
   --color-gaia-navy: #28466a;
+  --color-gaia-hero: #385f86;
   --color-gaia-deep: #1b3049;
   --color-gaia-steel: #5b7fa6;
   --color-gaia-mist: #e4ecf4;
@@ -102,8 +103,9 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--color-gaia-yellow);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-gaia-navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-gaia-paper);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,5 +119,17 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  html,
+  body {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -4,13 +4,23 @@ import type { Translations } from "../../i18n/ui";
 interface Props {
   copy: Translations["brand"];
   href?: string;
+  stacked?: boolean;
+  showDescriptorOnMobile?: boolean;
 }
 
-const { copy, href = "#top" } = Astro.props;
+const {
+  copy,
+  href = "#top",
+  stacked = false,
+  showDescriptorOnMobile = false,
+} = Astro.props;
 ---
 
 <a
-  class="inline-flex items-center gap-3"
+  class:list={[
+    "inline-flex items-center gap-4",
+    stacked && "flex-col gap-3 text-center",
+  ]}
   href={href}
   aria-label={copy.ariaLabel}
 >
@@ -21,7 +31,13 @@ const { copy, href = "#top" } = Astro.props;
     width="107"
     height="40"
   />
-  <span class="border-l border-current pl-3 text-[0.68rem] font-semibold opacity-70 max-lg:hidden">
+  <span
+    class:list={[
+      "border-l border-current pl-4 text-base font-semibold leading-tight text-gaia-deep",
+      !showDescriptorOnMobile && "max-lg:hidden",
+      stacked && "border-l-0 pl-0 text-center whitespace-nowrap",
+    ]}
+  >
     {copy.descriptor}
   </span>
 </a>

@@ -34,7 +34,7 @@ const {
   <SectionEyebrow tone={tone}>{eyebrow}</SectionEyebrow>
   <SectionTitle
     class:list={[
-      "m-0 max-w-[780px] text-[clamp(2.125rem,4.4vw,3.25rem)] font-extrabold uppercase leading-[1.05] tracking-[0.01em]",
+      "m-0 max-w-[780px] text-[clamp(2.125rem,4.4vw,3.25rem)] font-extrabold uppercase leading-[1.1] tracking-[0.01em]",
       tone === "light" && "text-white",
       titleClass,
     ]}
@@ -45,7 +45,7 @@ const {
     <p
       class:list={[
         "mt-5 max-w-[760px] text-[1.1875rem] leading-[1.6]",
-        tone === "light" ? "text-white/72" : "text-gaia-slate",
+        tone === "light" ? "text-white" : "text-gaia-body",
         align === "center" && "mx-auto",
       ]}
     >

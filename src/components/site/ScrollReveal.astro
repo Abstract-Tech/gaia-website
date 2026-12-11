@@ -19,7 +19,16 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
 
-          entry.target.classList.add("is-visible");
+          const element = entry.target as HTMLElement;
+          element.classList.add("is-visible");
+
+          const clearRevealDelay = () => {
+            element.style.transitionDelay = "0ms";
+          };
+
+          element.addEventListener("transitionend", clearRevealDelay, {
+            once: true,
+          });
           currentObserver.unobserve(entry.target);
         });
       },
