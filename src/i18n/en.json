@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "GAIA – Green AI-Build Academy",
-    "description": "GAIA – Green AI-Build Academy: AI-driven training for sustainable construction and BREEAM/LEED certifications. An Erasmus+ Cooperation Partnership in VET (2026–2028)."
+    "description": "GAIA is an Erasmus+ KA220-VET partnership developing AI-driven training for sustainable construction, BREEAM/LEED certification and green building skills (2026–2028)."
   },
   "brand": {
     "name": "GAIA",
@@ -11,6 +11,7 @@
   "navigation": {
     "ariaLabel": "Main navigation",
     "toggleLabel": "Toggle navigation",
+    "linkedinLabel": "Visit GAIA on LinkedIn",
     "links": [
       { "href": "#about", "label": "About" },
       { "href": "#objectives", "label": "Objectives" },
@@ -181,7 +182,7 @@
       },
       {
         "name": "Knowledge and Skills Management Centre (K&S)",
-        "href": "#",
+        "href": "https://ks.org.mk/",
         "city": "Skopje",
         "country": "North Macedonia",
         "countryCode": "MK",
@@ -191,7 +192,7 @@
       },
       {
         "name": "IIPLE",
-        "href": "#",
+        "href": "https://www.edili.com/",
         "city": "Bologna",
         "country": "Italy",
         "countryCode": "IT",
@@ -201,7 +202,7 @@
       },
       {
         "name": "PEDMEDE",
-        "href": "#",
+        "href": "https://pedmede.gr/",
         "city": "Athens",
         "country": "Greece",
         "countryCode": "GR",
@@ -211,7 +212,7 @@
       },
       {
         "name": "Centre IFAPME Liège-Huy-Verviers ASBL (CILHV)",
-        "href": "#",
+        "href": "https://www.ifapme.be/centre-ifapme-liege-huy-verviers",
         "city": "Liège",
         "country": "Belgium",
         "countryCode": "BE",
@@ -221,7 +222,7 @@
       },
       {
         "name": "FORMEDIL Vicenza",
-        "href": "#",
+        "href": "https://www.scuolacostruzionivicenza.it/",
         "city": "Vicenza",
         "country": "Italy",
         "countryCode": "IT",
@@ -311,7 +312,7 @@
       "role": "Project coordinator",
       "street": "Manfred-von-Richthofen Straße 4",
       "location": "12101 Berlin | Germany",
-      "phone": "+49 30 214 611 08",
+      "phone": "+49 176 74725686",
       "email": "info@abstract-technology.de"
     }
   },
